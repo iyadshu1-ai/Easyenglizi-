@@ -1,0 +1,15 @@
+خطوات بناء حزمة الأندرويد (.aab) لرفعها على Google Play:
+1. ثبّت Node.js و Android Studio على جهازك.
+2. افتح موجه الأوامر (Terminal) داخل هذا المجلد ونفّذ:
+   npm install
+   npx cap add android
+   npx cap sync
+   npx cap open android
+3. في Android Studio اختر: Build > Generate Signed Bundle / APK > Android App Bundle (.aab)
+4. أنشئ مفتاح التوقيع (Keystore) واحفظه في مكان آمن.
+5. ارفع ملف privacy-policy.html على Google Sites أو GitHub Pages وانسخ رابطه.
+6. افتح Google Play Console وأنشئ التطبيق وارفع الملفات:
+   - icon_512x512.png
+   - feature_graphic_1024x500.png
+   - النصوص من play-store-listing.txt
+   - ملف .aab في مسار Closed Testing (12 مختبراً لمدة 14 يوماً للحسابات الشخصية الجديدة).
