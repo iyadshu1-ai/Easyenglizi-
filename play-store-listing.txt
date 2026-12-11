@@ -1,0 +1,24 @@
+APP NAME:
+SAMAIYAD easy English
+
+SHORT DESCRIPTION (EN - max 80 chars):
+Fun kids English learning app: phonics, daily talk, stories, and voice quizzes.
+
+SHORT DESCRIPTION (AR - max 80 chars):
+تطبيق تفاعلي ممتع لتعلّم الإنجليزية للأطفال: صوتيات، محادثات، قصص، وألعاب نطق.
+
+FULL DESCRIPTION (AR):
+تطبيق SAMAIYAD easy English (بإشراف الأستاذ إياد شحاتيت) هو رفيق طفلك التفاعلي لتعلّم اللغة الإنجليزية خطوة بخطوة بأسلوب ممتع وبسيط:
+- مختبر الصوتيات (12 درساً) مع مقارنة الكلمات بالصوت.
+- النطق الصوتي الفوري مع خيار النطق البطيء للمبتدئين.
+- 13 درس محادثة يومية و280 جملة متدرجة (A1 - B1).
+- 51 درس قواعد، 80 فعلاً شاذاً، 50 فعلاً مركباً، 6 قصص قراءة، و371 مصطلحاً.
+- اختبار تفاعلي من 20 سؤالاً لتحديد مستوى الطفل مع نظام نجوم ومؤثرات صوتية مشجّعة.
+
+FULL DESCRIPTION (EN):
+SAMAIYAD easy English (by Mr. Iyad Shahatit) is a safe, interactive English learning app for kids and beginners:
+- Phonics Lab (12 lessons) with minimal pairs and pronunciation audio.
+- Instant Read-Aloud Audio with a kid-friendly slow-speech mode.
+- 13 daily conversation lessons and 280 graded sentences (A1-B1).
+- 51 grammar lessons, 80 irregular verbs, 50 phrasal verbs, 6 reading stories, and 371 idioms.
+- 20-question interactive placement quiz and star rewards.

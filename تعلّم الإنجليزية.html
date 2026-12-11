@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تعلّم الإنجليزية</title>
+<meta name="claude:search" content="تطبيق لتعليم اللغة الإنجليزية للناطقين بالعربية على شكل مستويات. يحتوي على بطاقات كلمات بالصور والنطق، واختبارات قصيرة، ونقاط خبرة وسلسلة أيام، ويفتح المستوى التالي بعد النجاح. يشبه تطبيقات مثل دولينجو.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1f2937;--mut:#6b7280;--pri:#4f46e5;--ok:#16a34a;--bad:#dc2626;--line:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--card:#1f2937;--text:#f3f4f6;--mut:#9ca3af;--pri:#818cf8;--line:#374151}}
+:root[data-theme="dark"]{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--mut:#9ca3af;--pri:#818cf8;--line:#374151}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;width:100%;text-align:right;color:var(--text);font:inherit}
+.lvl.lock{opacity:.5;cursor:not-allowed}
+.ico{font-size:34px}
+.lvl b{display:block;font-size:17px}
+.lvl small{color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.btn{display:block;width:100%;background:var(--pri);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 16px;text-align:center;margin:12px 0}
+.big{font-size:72px;line-height:1}
+.en{font-size:32px;font-weight:800;margin:10px 0 4px;direction:ltr}
+.ar{font-size:20px;color:var(--mut)}
+.q{font-size:20px;font-weight:700;text-align:center;margin:18px 0}
+.opt{display:block;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font:inherit;font-size:18px;color:var(--text);cursor:pointer}
+.opt.en{direction:ltr;font-weight:600;margin:0 0 10px}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.15)}
+.opt.bad{border-color:var(--bad);background:rgba(220,38,38,.15)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.res{text-align:center}
+.res .big{margin:20px 0 8px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pri)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var LEVELS=[
+{n:"المستوى 1: المبتدئ",ic:"🌱",w:[["Apple","تفاحة","🍎"],["Water","ماء","💧"],["Cat","قطة","🐱"],["Dog","كلب","🐶"],["House","بيت","🏠"],["Book","كتاب","📚"],["Sun","شمس","☀️"],["Car","سيارة","🚗"]]},
+{n:"المستوى 2: الأساسي",ic:"🌿",w:[["Eat","يأكل","🍽️"],["Sleep","ينام","😴"],["Run","يركض","🏃"],["Happy","سعيد","😊"],["Sad","حزين","😢"],["Big","كبير","🐘"],["Small","صغير","🐜"],["Friend","صديق","🤝"]]},
+{n:"المستوى 3: المتوسط",ic:"🌳",w:[["Airport","مطار","✈️"],["Hospital","مستشفى","🏥"],["Library","مكتبة","🏛️"],["Weather","طقس","⛅"],["Journey","رحلة","🧳"],["Language","لغة","🗣️"],["Healthy","صحي","🥗"],["Dangerous","خطير","⚠️"]]},
+{n:"المستوى 4: المتقدم",ic:"🏆",w:[["Achieve","يحقق","🎯"],["Improve","يحسّن","📈"],["Challenge","تحدٍّ","🧗"],["Opportunity","فرصة","🚪"],["Experience","خبرة","🎓"],["Environment","بيئة","🌍"],["Develop","يطوّر","🌱"],["Succeed","ينجح","🥇"]]}
+];
+var S={xp:0,streak:0,last:"",best:[0,0,0,0]};
+try{var raw=localStorage.getItem("eng-app");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem("eng-app",JSON.stringify(S))}catch(e){}}
+function today(){return new Date().toISOString().slice(0,10)}
+function touchStreak(){var t=today();if(S.last===t)return;var y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;save()}
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var app=document.getElementById("app");
+function top(){return '<div class="top"><span class="stat">🔥 '+S.streak+'</span><span class="stat">⭐ '+S.xp+' نقطة</span></div>'}
+function home(){
+var h=top()+'<h1>تعلّم الإنجليزية 🇬🇧</h1><p class="sub">أكمل كل مستوى بنسبة 70% أو أكثر لتفتح التالي</p>';
+LEVELS.forEach(function(L,i){var open=i===0||S.best[i-1]>=70;
+h+='<button class="lvl'+(open?'':' lock')+'" data-i="'+i+'"><span class="ico">'+(open?L.ic:'🔒')+'</span><span style="flex:1"><b>'+L.n+'</b><small>أفضل نتيجة: '+S.best[i]+'%</small><div class="bar"><i style="width:'+S.best[i]+'%"></i></div></span></button>'});
+app.innerHTML=h;
+app.querySelectorAll(".lvl").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(i===0||S.best[i-1]>=70)learn(i)}})}
+function learn(i,k){k=k||0;var L=LEVELS[i],w=L.w[k];
+var d="";for(var j=0;j<L.w.length;j++)d+='<i class="'+(j<=k?'on':'')+'"></i>';
+app.innerHTML='<div class="row"><button class="x" id="bk">✕</button><b>'+L.n+'</b><span></span></div><div class="dots">'+d+'</div><div class="card"><div class="big">'+w[2]+'</div><div class="en">'+w[0]+'</div><div class="ar">'+w[1]+'</div></div><button class="btn sec" id="sp">🔊 استمع للنطق</button><button class="btn" id="nx">'+(k<L.w.length-1?'التالي':'ابدأ الاختبار ✍️')+'</button>';
+document.getElementById("bk").onclick=home;document.getElementById("sp").onclick=function(){speak(w[0])};
+document.getElementById("nx").onclick=function(){k<L.w.length-1?learn(i,k+1):quiz(i)};speak(w[0])}
+function quiz(i){
+var L=LEVELS[i],qs=shuffle(L.w).map(function(w,n){var t=n%3;var others=shuffle(L.w.filter(function(x){return x!==w})).slice(0,3);
+var opts=shuffle(others.concat([w]));
+if(t===0)return{p:"ما معنى كلمة: "+w[0]+" ؟",o:opts.map(function(x){return x[1]}),a:w[1],say:w[0]};
+if(t===1)return{p:"كيف تقول بالإنجليزية: "+w[1]+" ؟",o:opts.map(function(x){return x[0]}),a:w[0],en:1};
+return{p:"استمع واختر الكلمة الصحيحة 🔊",o:opts.map(function(x){return x[0]}),a:w[0],en:1,say:w[0],auto:1}});
+var n=0,score=0;
+function show(){
+if(n>=qs.length)return end();var q=qs[n];
+app.innerHTML='<div class="row"><button class="x" id="bk">✕</button><b>سؤال '+(n+1)+' من '+qs.length+'</b><span></span></div><div class="bar"><i style="width:'+(n/qs.length*100)+'%;background:var(--pri)"></i></div><div class="q">'+q.p+'</div>'+(q.say?'<button class="btn sec" id="sp" style="margin:0 0 14px">🔊 استمع</button>':'')+q.o.map(function(o){return '<button class="opt'+(q.en?' en':'')+'">'+o+'</button>'}).join("");
+document.getElementById("bk").onclick=home;
+if(q.say){document.getElementById("sp").onclick=function(){speak(q.say)};if(q.auto)speak(q.say)}
+var done=false;app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(done)return;done=true;var ok=b.textContent===q.a;
+if(ok){score++;b.classList.add("ok")}else{b.classList.add("bad");app.querySelectorAll(".opt").forEach(function(x){if(x.textContent===q.a)x.classList.add("ok")})}
+setTimeout(function(){n++;show()},ok?700:1400)}})}
+function end(){var pct=Math.round(score/qs.length*100),pass=pct>=70;
+var gain=score*10;S.xp+=gain;if(pct>S.best[i])S.best[i]=pct;touchStreak();save();
+app.innerHTML='<div class="res"><div class="big">'+(pass?'🎉':'💪')+'</div><h1>'+(pass?'أحسنت!':'حاول مرة أخرى')+'</h1><p class="sub">أجبت على '+score+' من '+qs.length+' ('+pct+'%)<br>ربحت '+gain+' نقطة ⭐</p><p>'+(pass?(i<3?'تم فتح المستوى التالي 🔓':'أنهيت كل المستويات!'):'تحتاج 70% للانتقال للمستوى التالي')+'</p></div><button class="btn" id="a1">إعادة الاختبار</button><button class="btn sec" id="a2">مراجعة الكلمات</button><button class="btn sec" id="a3">الرئيسية</button>';
+document.getElementById("a1").onclick=function(){quiz(i)};document.getElementById("a2").onclick=function(){learn(i)};document.getElementById("a3").onclick=home}
+show()}
+home();
+</script>
+</body>
+</html>
